@@ -1,0 +1,294 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-gray-800;
+  }
+
+  body {
+    @apply bg-gray-950 text-gray-100 text-accessible-base;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+      Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-vmail-400;
+  }
+
+  ::selection {
+    @apply bg-vmail-600/40 text-white;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-vmail-600 hover:bg-vmail-500 text-white font-semibold py-3 px-6 rounded-xl
+           transition-all duration-200 ease-in-out
+           focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vmail-400
+           disabled:opacity-50 disabled:cursor-not-allowed
+           text-accessible-base;
+  }
+
+  .btn-secondary {
+    @apply bg-gray-800 hover:bg-gray-700 text-gray-100 font-semibold py-3 px-6 rounded-xl
+           border border-gray-700 transition-all duration-200 ease-in-out
+           focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vmail-400
+           text-accessible-base;
+  }
+
+  .btn-danger {
+    @apply bg-red-700 hover:bg-red-600 text-white font-semibold py-3 px-6 rounded-xl
+           transition-all duration-200 ease-in-out
+           focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400
+           text-accessible-base;
+  }
+
+  .card {
+    @apply bg-gray-900 border border-gray-800 rounded-2xl p-6 shadow-lg;
+  }
+
+  .input-field {
+    @apply w-full bg-gray-800 border border-gray-700 rounded-xl py-3 px-4
+           text-gray-100 text-accessible-base
+           placeholder:text-gray-500
+           focus:border-vmail-500 focus:ring-2 focus:ring-vmail-500/20
+           transition-all duration-200;
+  }
+
+  .label-text {
+    @apply block text-sm font-medium text-gray-300 mb-2;
+  }
+
+  .voice-btn {
+    @apply flex items-center justify-center gap-2
+           bg-vmail-600/20 hover:bg-vmail-600/30 text-vmail-300
+           border border-vmail-600/30 rounded-full p-4
+           transition-all duration-200;
+  }
+
+  .voice-btn-active {
+    @apply voice-btn bg-red-600/20 border-red-600/30 text-red-400;
+  }
+
+  .sr-only {
+    @apply absolute w-px h-px p-0 -m-px overflow-hidden whitespace-nowrap border-0;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4
+           focus:z-[100] focus:bg-vmail-600 focus:text-white focus:px-4 focus:py-2
+           focus:rounded-xl focus:text-accessible-base;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.gray.700') transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: theme('colors.gray.700');
+    border-radius: 3px;
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.4s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-pulse {
+    animation: none !important;
+  }
+
+  .animate-spin {
+    animation: none !important;
+  }
+}
+
+[data-high-contrast="true"] body,
+[data-high-contrast="true"] .bg-gray-950 {
+  background-color: #000 !important;
+}
+
+[data-high-contrast="true"] .bg-gray-900,
+[data-high-contrast="true"] .card {
+  background-color: #0a0a0a !important;
+  border-color: #fff !important;
+}
+
+[data-high-contrast="true"] .bg-gray-800,
+[data-high-contrast="true"] .input-field {
+  background-color: #1a1a1a !important;
+  border-color: #fff !important;
+}
+
+[data-high-contrast="true"] .text-gray-100,
+[data-high-contrast="true"] .text-white {
+  color: #fff !important;
+}
+
+[data-high-contrast="true"] .text-gray-400,
+[data-high-contrast="true"] .text-gray-500,
+[data-high-contrast="true"] .text-gray-600 {
+  color: #ccc !important;
+}
+
+[data-high-contrast="true"] .btn-primary {
+  background-color: #fff !important;
+  color: #000 !important;
+  border: 2px solid #fff !important;
+}
+
+[data-high-contrast="true"] .btn-secondary {
+  background-color: #000 !important;
+  color: #fff !important;
+  border: 2px solid #fff !important;
+}
+
+[data-high-contrast="true"] .btn-danger {
+  background-color: #c00 !important;
+  color: #fff !important;
+  border: 2px solid #fff !important;
+}
+
+[data-high-contrast="true"] .voice-btn,
+[data-high-contrast="true"] .voice-btn-active {
+  background-color: #000 !important;
+  border: 2px solid #fff !important;
+  color: #fff !important;
+}
+
+[data-high-contrast="true"] .voice-btn-active {
+  background-color: #c00 !important;
+}
+
+[data-high-contrast="true"] a {
+  color: #64b5f6 !important;
+  text-decoration: underline !important;
+}
+
+.kbd {
+  @apply inline-flex items-center justify-center px-1.5 py-0.5 text-xs font-mono
+         bg-gray-800 border border-gray-700 rounded text-gray-300;
+}
+
+/* Camera feed overlay */
+.camera-overlay {
+  @apply absolute inset-0 flex items-center justify-center bg-gray-900/80;
+}
+
+/* Face scan animation */
+@keyframes face-scan {
+  0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4); }
+  70% { box-shadow: 0 0 0 20px rgba(99, 102, 241, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
+}
+
+.animate-face-scan {
+  animation: face-scan 2s infinite;
+}
+
+/* Voice feedback toast */
+.voice-toast {
+  @apply fixed bottom-24 left-1/2 -translate-x-1/2 z-50;
+}
+
+/* Large touch targets for mobile */
+@media (pointer: coarse) {
+  button, a, input, select, textarea {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Focus trap for modals */
+.focus-trap {
+  outline: none;
+}
+
+/* Screen reader only but visible on focus */
+.sr-only-focusable:focus {
+  @apply not-sr-only;
+}
+
+/* High contrast mode improvements */
+[data-high-contrast="true"] *:focus-visible {
+  outline: 3px solid #fff !important;
+  outline-offset: 3px !important;
+}
+
+[data-high-contrast="true"] .animate-pulse {
+  animation: none !important;
+}
+
+/* Reduced motion improvements */
+@media (prefers-reduced-motion: reduce) {
+  .voice-btn-active {
+    animation: none !important;
+  }
+  
+  video {
+    transition: none !important;
+  }
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}
+
+/* Language switcher */
+.lang-btn {
+  @apply px-4 py-2 rounded-lg font-medium transition-all;
+}
+
+.lang-btn.active {
+  @apply bg-vmail-600 text-white;
+}
+
+.lang-btn:not(.active) {
+  @apply bg-gray-800 text-gray-300 hover:bg-gray-700;
+}
